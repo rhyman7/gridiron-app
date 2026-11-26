@@ -23,9 +23,10 @@ If Windows asks whether to allow Node through the firewall, allow it on private 
 If the phone can't connect, stop it (Ctrl+C) and run `npx expo start --tunnel` instead.
 
 **If Expo Go says the project is not compatible:** Expo Go from the store runs one Expo version at a
-time. This project is on SDK 57, the store version on Nov 26, 2026. Expo was about to move the store
-app to SDK 58. If that has happened, the project needs a one-step upgrade; tell Claude, or run
-`npm install expo@^58` then `npx expo install --fix`.
+time. This project is on SDK 58 (moved from 57 on Nov 26, 2026, when the store app had changed). When
+Expo Go moves on again the project needs a one-step upgrade; tell Claude.
+
+After pulling a change that moves the Expo version, run `npm install` again before `npx expo start`.
 
 ## What the screen does
 

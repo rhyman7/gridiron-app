@@ -100,7 +100,7 @@ const s = StyleSheet.create({
   sub: { fontFamily: F.regular, fontSize: 13, lineHeight: 17, color: C.dim },
   score: { fontFamily: F.narrow, fontSize: 24, color: C.text, marginLeft: 8, minWidth: 30, textAlign: 'right' },
   at: { fontFamily: F.regular, fontSize: 12, color: C.mute, marginLeft: 62, marginVertical: 1 },
-  line: { width: 118, alignItems: 'flex-end' },
+  line: { minWidth: 92, flexShrink: 0, alignItems: 'flex-end' },
   lineLabel: { fontFamily: F.regular, fontSize: 12, color: C.dim },
   gap: { marginTop: 8 },
   big: { fontFamily: F.narrow, fontSize: 22, lineHeight: 25, color: C.text },

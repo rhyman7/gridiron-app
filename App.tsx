@@ -111,7 +111,7 @@ export default function App() {
                 wx={wx[item.id] || null} exact={section.exact} onPress={() => open(item)} />
             )}
             ListEmptyComponent={<Text style={s.empty}>{games.length ? 'No games match those filters.' : "This week's schedule shows up after the next weekly update."}</Text>}
-            ListFooterComponent={byes.length ? <Text style={s.byes}>On bye: {byes.join(', ')}</Text> : null}
+            ListFooterComponent={byes.length ? <Text style={s.byes}>On bye: {byes.join(', ')}</Text> : undefined}
           />
         )}
 
