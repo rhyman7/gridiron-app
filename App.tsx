@@ -70,7 +70,7 @@ export default function App() {
       <SafeAreaView style={s.screen} edges={['top', 'left', 'right']}>
         <StatusBar style="light" />
         <View style={s.header}>
-          <Text style={s.kicker}>WEEKLY GRIDIRON BOARD · NFL</Text>
+          <Text style={s.kicker}>+EDGE · NFL</Text>
           <Text style={s.title} accessibilityRole="header">{week != null ? `Week ${week}` : "This Week's Matchups"}</Text>
           {!!loaded && games.length > 0 && (
             <Text style={s.sub}>{count}. Team stats through Week {loaded.data.throughWeek}. Pick a game for the full matchup.</Text>
