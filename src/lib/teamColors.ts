@@ -1,19 +1,10 @@
-// Team colors, ported from the NFL dashboard's teamcolors.js (rhyman7/nfl). Keep the two in step:
-// TEAM_COLORS[abbr] = [primary, secondary]. The primary fills the team's block; the secondary
-// letters it. Lettering on a block is never black (see tcLetter).
+// Team blocks, the website's rule: the primary fills the team's block and the secondary letters it,
+// never black (see tcLetter), except the teams in TC_EXCEPT, which take the listed block and
+// lettering (DESIGN.md "Team blocks"). The table and the exceptions come from the NFL dashboard's
+// teamcolors.js through  npm run sync-theme  (src/generated/teams.ts); never edit them here.
+import { TC_EXCEPT, TC_FALLBACK, TEAM_COLORS } from '../generated/teams';
+export { TEAM_COLORS };
 
-export const TEAM_COLORS: Record<string, [string, string]> = {
-  ARI: ['#97233F', '#000000'], ATL: ['#A71930', '#000000'], BAL: ['#241773', '#9E7C0C'], BUF: ['#00338D', '#C60C30'],
-  CAR: ['#0085CA', '#101820'], CHI: ['#C83803', '#0B162A'], CIN: ['#FB4F14', '#000000'], CLE: ['#FF3C00', '#311D00'],
-  DAL: ['#003594', '#869397'], DEN: ['#FB4F14', '#002244'], DET: ['#0076B6', '#B0B7BC'], GB: ['#203731', '#FFB612'],
-  HOU: ['#A71930', '#03202F'], IND: ['#002C5F', '#FFFFFF'], JAX: ['#006778', '#D7A22A'], KC: ['#E31837', '#FFB81C'],
-  LV: ['#A5ACAF', '#000000'], LAC: ['#0080C6', '#FFC20E'], LA: ['#003594', '#FFA300'], LAR: ['#003594', '#FFA300'],
-  MIA: ['#008E97', '#FC4C02'], MIN: ['#4F2683', '#FFC62F'], NE: ['#C60C30', '#002244'], NO: ['#D3BC8D', '#101820'],
-  NYG: ['#0B2265', '#A71930'], NYJ: ['#125740', '#FFFFFF'], PHI: ['#004C54', '#A5ACAF'], PIT: ['#FFB612', '#101820'],
-  SF: ['#AA0000', '#B3995D'], SEA: ['#69BE28', '#002244'], TB: ['#D50A0A', '#34302B'], TEN: ['#4B92DB', '#0C2340'],
-  WAS: ['#5A1414', '#FFB612'],
-};
-const TC_FALLBACK: [string, string] = ['#3A3F47', '#F2F1EE']; // a team the table doesn't know
 
 function tcRgb(hex: string): number[] {
   const h = hex.replace('#', '');
@@ -69,9 +60,11 @@ export function tcLetter(sec: string | undefined, bg: string, big: boolean): str
 
 export type BlockColors = { bg: string; letter: string };
 const CACHE: Record<string, BlockColors> = {};
-// The team's block: its primary color, and the secondary as the block's big lettering.
+// The team's block: its primary color, and the secondary as the block's big lettering; an exception
+// team takes its listed block and lettering (as teamColors() on the site, on screen).
 export function blockColors(abbr: string): BlockColors {
   if (CACHE[abbr]) return CACHE[abbr];
   const [bg, sec] = TEAM_COLORS[abbr] || TC_FALLBACK;
-  return (CACHE[abbr] = { bg, letter: tcLetter(sec, bg, true) });
+  const ex = TC_EXCEPT[abbr];
+  return (CACHE[abbr] = ex ? { bg: ex[0], letter: ex[1] } : { bg, letter: tcLetter(sec, bg, true) });
 }

@@ -17,7 +17,7 @@ import { ArchivoNarrow_700Bold } from '@expo-google-fonts/archivo-narrow/700Bold
 import GameCard from './src/components/GameCard';
 import { loadBoard, loadSiteData, loadWeather, matchupUrl } from './src/lib/api';
 import { Board, CONF_OPTIONS, DayGroup, Game, SiteData, Weather, filterGames, groupGames } from './src/lib/games';
-import { C, F } from './src/theme';
+import { C, F, R } from './src/theme';
 
 type Loaded = { data: SiteData; board: Board | null };
 
@@ -76,7 +76,7 @@ export default function App() {
             <Text style={s.sub}>{count}. Team stats through Week {loaded.data.throughWeek}. Pick a game for the full matchup.</Text>
           )}
           <View style={s.filters}>
-            <TextInput style={s.search} value={query} onChangeText={setQuery} placeholder="Find a team" placeholderTextColor={C.mute}
+            <TextInput style={s.search} value={query} onChangeText={setQuery} placeholder="Find a team" placeholderTextColor={C.dim}
               autoCorrect={false} autoCapitalize="none" clearButtonMode="while-editing" returnKeyType="search" accessibilityLabel="Find a team" />
             <Pressable style={s.confBtn} onPress={() => setPicking(true)} accessibilityRole="button" accessibilityLabel={`Conferences filter: ${confLabel}`}>
               <Text style={s.confBtnText} numberOfLines={1}>{confLabel}</Text>
@@ -141,11 +141,11 @@ const s = StyleSheet.create({
   title: { fontFamily: F.narrow, fontSize: 34, lineHeight: 38, color: C.text, marginTop: 2 },
   sub: { fontFamily: F.regular, fontSize: 13, lineHeight: 18, color: C.dim, marginTop: 2 },
   filters: { flexDirection: 'row', marginTop: 12 },
-  search: { flex: 1, height: 44, borderRadius: 8, backgroundColor: C.panel, borderWidth: StyleSheet.hairlineWidth, borderColor: C.border, paddingHorizontal: 12, color: C.text, fontFamily: F.regular, fontSize: 16 },
-  confBtn: { height: 44, marginLeft: 8, paddingHorizontal: 12, borderRadius: 8, backgroundColor: C.panel, borderWidth: StyleSheet.hairlineWidth, borderColor: C.border, flexDirection: 'row', alignItems: 'center', maxWidth: 150 },
+  search: { flex: 1, height: 44, borderRadius: R.ctl, backgroundColor: C.panel, borderWidth: StyleSheet.hairlineWidth, borderColor: C.border, paddingHorizontal: 12, color: C.text, fontFamily: F.regular, fontSize: 16 },
+  confBtn: { height: 44, marginLeft: 8, paddingHorizontal: 14, borderRadius: R.pill, backgroundColor: C.panel, borderWidth: StyleSheet.hairlineWidth, borderColor: C.border, flexDirection: 'row', alignItems: 'center', maxWidth: 150 },
   confBtnText: { fontFamily: F.semi, fontSize: 15, color: C.text, flexShrink: 1 },
   caret: { color: C.dim, marginLeft: 6, fontSize: 13 },
-  banner: { backgroundColor: C.panelAlt, paddingHorizontal: 16, paddingVertical: 10 },
+  banner: { backgroundColor: C.raised, paddingHorizontal: 16, paddingVertical: 10 },
   bannerText: { fontFamily: F.regular, fontSize: 13, lineHeight: 18, color: C.text },
   list: { paddingHorizontal: 12, paddingBottom: 32 },
   day: { flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between', paddingTop: 20, paddingBottom: 8, paddingHorizontal: 4 },
@@ -154,9 +154,9 @@ const s = StyleSheet.create({
   empty: { fontFamily: F.regular, fontSize: 15, color: C.dim, textAlign: 'center', marginTop: 48, paddingHorizontal: 24 },
   byes: { fontFamily: F.regular, fontSize: 13, color: C.dim, marginTop: 14, paddingHorizontal: 4 },
   scrim: { flex: 1, backgroundColor: 'rgba(0,0,0,0.6)', justifyContent: 'center', padding: 28 },
-  sheet: { backgroundColor: C.panel, borderRadius: 12, borderWidth: StyleSheet.hairlineWidth, borderColor: C.border, paddingVertical: 6 },
+  sheet: { backgroundColor: C.panel, borderRadius: R.card, borderWidth: StyleSheet.hairlineWidth, borderColor: C.border, paddingVertical: 6 },
   opt: { minHeight: 44, paddingHorizontal: 18, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-  optPressed: { backgroundColor: C.panelAlt },
+  optPressed: { backgroundColor: C.raised },
   optText: { fontFamily: F.regular, fontSize: 16, color: C.text },
   optIndent: { paddingLeft: 18, color: C.dim },
   optOn: { fontFamily: F.bold, color: C.text },
