@@ -19,6 +19,8 @@ jobs:
   checks:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    env:
+      TZ: America/New_York   # the games tests read kickoff times in Eastern, as the site shows them
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
