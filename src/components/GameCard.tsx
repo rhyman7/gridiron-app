@@ -5,7 +5,7 @@ import {
   impliedTotals, isFinal, isUnderWay, lineFor, lineMove, spreadText, whereBits,
 } from '../lib/games';
 import { blockColors } from '../lib/teamColors';
-import { C, F } from '../theme';
+import { C, F, R } from '../theme';
 
 // The team's block: its abbreviation, lettered in the secondary color, on its primary color.
 function Slab({ abbr }: { abbr: string }) {
@@ -86,20 +86,20 @@ export default function GameCard({ data, g, bg, wx, exact, onPress }: Props) {
 }
 
 const s = StyleSheet.create({
-  card: { backgroundColor: C.panel, borderRadius: 8, borderWidth: StyleSheet.hairlineWidth, borderColor: C.border, padding: 14, marginBottom: 10 },
-  pressed: { backgroundColor: C.panelAlt },
+  card: { backgroundColor: C.panel, borderRadius: R.card, borderWidth: StyleSheet.hairlineWidth, borderColor: C.border, padding: 14, marginBottom: 10 },
+  pressed: { backgroundColor: C.raised },
   top: { flexDirection: 'row', alignItems: 'flex-start' },
   teams: { flex: 1, paddingRight: 10 },
   team: { flexDirection: 'row', alignItems: 'center', minHeight: 44 },
   lost: { opacity: 0.55 },
   teamText: { flex: 1, marginLeft: 10 },
-  slab: { width: 52, height: 40, borderRadius: 6, alignItems: 'center', justifyContent: 'center' },
+  slab: { width: 52, height: 40, borderRadius: R.block, alignItems: 'center', justifyContent: 'center' },
   slabText: { fontFamily: F.narrow, fontSize: 19, letterSpacing: 0.4 },
   slabLong: { fontSize: 15, letterSpacing: 0 },
   name: { fontFamily: F.narrow, fontSize: 20, lineHeight: 22, color: C.text },
   sub: { fontFamily: F.regular, fontSize: 13, lineHeight: 17, color: C.dim },
   score: { fontFamily: F.narrow, fontSize: 24, color: C.text, marginLeft: 8, minWidth: 30, textAlign: 'right' },
-  at: { fontFamily: F.regular, fontSize: 12, color: C.mute, marginLeft: 62, marginVertical: 1 },
+  at: { fontFamily: F.regular, fontSize: 12, color: C.dim, marginLeft: 62, marginVertical: 1 },
   line: { minWidth: 92, flexShrink: 0, alignItems: 'flex-end' },
   lineLabel: { fontFamily: F.regular, fontSize: 12, color: C.dim },
   gap: { marginTop: 8 },
@@ -110,7 +110,7 @@ const s = StyleSheet.create({
   board: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', marginTop: 4 },
   boardText: { fontFamily: F.regular, fontSize: 13, color: C.dim, marginRight: 6 },
   boardStrong: { fontFamily: F.semi, color: C.text },
-  bet: { fontFamily: F.semi, fontSize: 12, color: C.text, backgroundColor: C.bet, borderRadius: 4, paddingHorizontal: 6, paddingVertical: 1, marginRight: 6, marginTop: 2, overflow: 'hidden' },
+  bet: { fontFamily: F.semi, fontSize: 12, color: C.goodInk, backgroundColor: C.goodBg, borderRadius: R.pill, paddingHorizontal: 6, paddingVertical: 1, marginRight: 6, marginTop: 2, overflow: 'hidden' },
   where: { marginTop: 8 },
   stadium: { fontFamily: F.regular, fontSize: 13, color: C.text },
 });

@@ -1,7 +1,11 @@
-# Gridiron Board app (trial)
+# +EDGE app
 
 One native screen, built to judge whether a native app is worth it: **NFL This Week's Matchups** from the
 Weekly Gridiron Board, as a React Native (Expo) app for iPhone and Android.
+
+Ryan decided on Nov 30, 2026 to build +EDGE as a native app, every screen native; this trial screen is
+the first. Conventions: `CONVENTIONS.md`. The app's colours and team colours come from the website
+(`npm run sync-theme`), never typed in by hand.
 
 This repo is separate from the live sites. Nothing here changes rhyman7.github.io, the dashboards, the
 value boards or any scheduled task. Plan: Project doc `claude/plan-native-trial-screen-2026-11-26.md`.
